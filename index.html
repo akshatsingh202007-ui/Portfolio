@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akshat Singh | Maths &amp; Competitive Programming</title>
+  <meta name="description"
+    content="Akshat Singh — First-year CSE (AI &amp; ML) student at Newton School of Technology (SVYASA). Maths, competitive programming in Python, and AI fundamentals." />
+
+  <!-- Open Graph tags -->
+  <meta property="og:title" content="Akshat Singh | Maths &amp; Competitive Programming" />
+  <meta property="og:description"
+    content="CSE (AI &amp; ML) at Newton School of Technology (SVYASA). 99.46 percentile in JEE Main 2026 Mathematics, 253+ Codeforces problems solved in Python." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://akshatsingh202007-ui.github.io/" />
+
+  <!-- Simple inline SVG favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111111'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fafafa' font-family='system-ui,-apple-system,sans-serif' font-size='16' font-weight='600'%3EA%3C/text%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --bg: #fafafa;
+      --text: #111111;
+      --text-muted: #525252;
+      --text-subtle: #737373;
+      --accent: #35587a;
+      --border: #e5e5e5;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111111;
+        --text: #ededed;
+        --text-muted: #a3a3a3;
+        --text-subtle: #7a7a7a;
+        --accent: #8cb2d9;
+        --border: #242424;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 4.5rem 1.5rem 5rem;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Typography */
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+    }
+
+    h2 {
+      margin: 0 0 0.9rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-subtle);
+    }
+
+    p {
+      margin: 0;
+      color: var(--text);
+    }
+
+    p+p {
+      margin-top: 0.85rem;
+    }
+
+    /* Links with subtle underline transition */
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: var(--border);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: color 0.18s ease, text-decoration-color 0.18s ease;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    /* Header */
+    .tagline {
+      color: var(--text-muted);
+      font-size: 1.03125rem;
+      line-height: 1.55;
+      margin-bottom: 1.15rem;
+    }
+
+    .header-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.35rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* Sections separated by generous whitespace and a thin hairline */
+    section {
+      margin-top: 2.35rem;
+      padding-top: 2.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* 2. Numbers row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem 1.25rem;
+    }
+
+    .stat-value {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      display: block;
+      margin-top: 0.3rem;
+      font-size: 0.8125rem;
+      line-height: 1.4;
+      color: var(--text-muted);
+    }
+
+    /* 3. Sparkline */
+    .sparkline-wrap {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .sparkline-svg {
+      display: block;
+      width: 100%;
+      max-width: 280px;
+      height: 44px;
+      overflow: visible;
+    }
+
+    .sparkline-line {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .sparkline-dot {
+      fill: var(--accent);
+    }
+
+    .sparkline-caption {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 7. Early projects & 8. Contact lists */
+    .plain-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .project-name {
+      font-weight: 500;
+    }
+
+    .project-desc {
+      color: var(--text-muted);
+    }
+
+    .contact-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .contact-label {
+      display: inline-block;
+      min-width: 5.5rem;
+      color: var(--text-subtle);
+      font-size: 0.9rem;
+    }
+
+    /* Subtle scroll fade-in */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 3rem 1.25rem 3.75rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem 1rem;
+      }
+
+      .contact-label {
+        display: block;
+        min-width: 0;
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      a,
+      .reveal {
+        transition: none;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- =========================================================================
+       EDITABLE CONTENT BLOCK
+       Update your numbers, links, sparkline rating points, and text here.
+       The script at the bottom renders these values into the page automatically.
+       ========================================================================= -->
+  <script>
+    const PORTFOLIO_CONTENT = {
+      header: {
+        name: "Akshat Singh",
+        bio: "CSE (AI & ML) at Newton School of Technology (SVYASA). I like maths, competitive programming, and a good challenge.",
+        links: [
+          { label: "GitHub", href: "https://github.com/akshatsingh202007-ui" },
+          { label: "Codeforces", href: "https://codeforces.com/profile/aaaakksshhaatttt" },
+          { label: "LinkedIn", href: "https://www.linkedin.com/in/akshat-singh-ba7a9127b/" },
+          { label: "Email", href: "mailto:akshatsingh202007@gmail.com" }
+        ]
+      },
+
+      stats: [
+        { value: "99.46", label: "percentile (JEE Main 2026, Mathematics)" },
+        { value: "253", label: "problems solved on Codeforces" },
+        { value: "69-day", label: "longest solving streak" },
+        { value: "999", label: "rating" }
+      ],
+
+      competitiveProgramming: {
+        // Placeholder Codeforces rating points for the SVG sparkline — replace with your actual contest ratings:
+        ratingPoints: [378, 626, 797, 854, 945, 937, 927, 883, 956, 994, 954, 999],
+        beforeLink: "I have been solving problems in Python since October 2026 and have crossed 250+ solutions so far. Most of my practice is on ",
+        linkLabel: "Codeforces (aaaakksshhaatttt)",
+        profileUrl: "https://codeforces.com/profile/aaaakksshhaatttt",
+        afterLink: ", mostly on implementation, number theory, greedy, bit manipulation, strings and maths problems, with 12 rated contests so far."
+      },
+
+      maths:
+        "I scored 99.46 percentile in Mathematics in JEE Main 2026. More than any exam result, I enjoy sitting with hard problems until the structure behind them clicks.",
+
+      currentlyLearning:
+        "AI fundamentals (tokens, embeddings, transformers, LLMs).",
+
+      skills:
+        "Python, SQL (MySQL), NumPy, Matplotlib, PyPDF2, Git/GitHub.",
+
+      projects: [
+        {
+          name: "Library-Management",
+          description: "Class 12 CS project, a Python + MySQL backend for managing a library",
+          url: "https://github.com/akshatsingh202007-ui/Library-Management"
+        },
+        {
+          name: "Divide_Pdf",
+          description: "splits a PDF into two halves, one reversed, for double-sided printing on a single-sided printer",
+          url: "https://github.com/akshatsingh202007-ui/Divide_Pdf"
+        },
+        {
+          name: "Instagram utilities",
+          description: "small Python scripts for follower management",
+          url: "https://github.com/akshatsingh202007-ui"
+        }
+      ],
+
+      contact: [
+        {
+          label: "Email",
+          text: "akshatsingh202007@gmail.com",
+          href: "mailto:akshatsingh202007@gmail.com"
+        },
+        {
+          label: "LinkedIn",
+          text: "linkedin.com/in/akshat-singh-ba7a9127b",
+          href: "https://www.linkedin.com/in/akshat-singh-ba7a9127b/"
+        },
+        {
+          label: "GitHub",
+          text: "github.com/akshatsingh202007-ui",
+          href: "https://github.com/akshatsingh202007-ui"
+        }
+      ]
+    };
+  </script>
+
+  <div class="container">
+    <!-- 1. Header -->
+    <header>
+      <h1 id="header-name">Akshat Singh</h1>
+      <p class="tagline" id="header-bio">
+        CSE (AI &amp; ML) at Newton School of Technology (SVYASA). I like maths, competitive programming, and a good
+        challenge.
+      </p>
+      <nav class="header-links" id="header-links" aria-label="Primary links">
+        <a href="https://github.com/akshatsingh202007-ui" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://codeforces.com/profile/aaaakksshhaatttt" target="_blank"
+          rel="noopener noreferrer">Codeforces</a>
+        <a href="https://www.linkedin.com/in/akshat-singh-ba7a9127b/" target="_blank"
+          rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:akshatsingh202007@gmail.com">Email</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 2. Numbers -->
+      <section class="reveal" aria-label="Key numbers">
+        <div class="stats-grid" id="stats-grid">
+          <div>
+            <span class="stat-value">99.46</span>
+            <span class="stat-label">percentile (JEE Main 2026, Mathematics)</span>
+          </div>
+          <div>
+            <span class="stat-value">253</span>
+            <span class="stat-label">problems solved on Codeforces</span>
+          </div>
+          <div>
+            <span class="stat-value">69-day</span>
+            <span class="stat-label">longest solving streak</span>
+          </div>
+          <div>
+            <span class="stat-value">999</span>
+            <span class="stat-label">rating</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Competitive programming -->
+      <section class="reveal" aria-labelledby="heading-cp">
+        <h2 id="heading-cp">Competitive programming</h2>
+        <p id="cp-copy">
+          I have been solving problems in Python since October 2026 and have crossed 250+ solutions so far. Most of my
+          practice is on
+          <a href="https://codeforces.com/profile/aaaakksshhaatttt" target="_blank" rel="noopener noreferrer">Codeforces
+            (aaaakksshhaatttt)</a>,
+          working through implementation, number theory, and greedy problems to build speed and accuracy.
+        </p>
+        <div class="sparkline-wrap">
+          <svg id="cp-sparkline" class="sparkline-svg" viewBox="0 0 280 44" role="img"
+            aria-label="Codeforces rating sparkline"></svg>
+          <span class="sparkline-caption" id="cp-sparkline-caption"></span>
+        </div>
+      </section>
+
+      <!-- 4. Maths -->
+      <section class="reveal" aria-labelledby="heading-maths">
+        <h2 id="heading-maths">Maths</h2>
+        <p id="maths-copy">
+          I scored 99.46 percentile in Mathematics in JEE Main 2026. More than any exam result, I enjoy sitting with
+          hard problems until the structure behind them clicks.
+        </p>
+      </section>
+
+      <!-- 5. Currently learning -->
+      <section class="reveal" aria-labelledby="heading-learning">
+        <h2 id="heading-learning">Currently learning</h2>
+        <p id="learning-copy">AI fundamentals (tokens, embeddings, transformers, LLMs).</p>
+      </section>
+
+      <!-- 6. Skills -->
+      <section class="reveal" aria-labelledby="heading-skills">
+        <h2 id="heading-skills">Skills</h2>
+        <p id="skills-copy">Python, SQL (MySQL), NumPy, Matplotlib, PyPDF2, Git/GitHub.</p>
+      </section>
+
+      <!-- 7. Early projects -->
+      <section class="reveal" aria-labelledby="heading-projects">
+        <h2 id="heading-projects">Early projects</h2>
+        <ul class="plain-list" id="projects-list">
+          <li>
+            <a class="project-name" href="https://github.com/akshatsingh202007-ui/Library-Management" target="_blank"
+              rel="noopener noreferrer">Library-Management</a>:
+            <span class="project-desc">Class 12 CS project, a Python + MySQL backend for managing a library</span>
+          </li>
+          <li>
+            <a class="project-name" href="https://github.com/akshatsingh202007-ui/Divide_Pdf" target="_blank"
+              rel="noopener noreferrer">Divide_Pdf</a>:
+            <span class="project-desc">splits a PDF into two halves, one reversed, for double-sided printing on a
+              single-sided printer</span>
+          </li>
+          <li>
+            <a class="project-name" href="https://github.com/akshatsingh202007-ui" target="_blank"
+              rel="noopener noreferrer">Instagram utilities</a>:
+            <span class="project-desc">small Python scripts for follower management</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 8. Contact -->
+      <section class="reveal" aria-labelledby="heading-contact">
+        <h2 id="heading-contact">Contact</h2>
+        <ul class="contact-list" id="contact-list">
+          <li>
+            <span class="contact-label">Email</span>
+            <a href="mailto:akshatsingh202007@gmail.com">akshatsingh202007@gmail.com</a>
+          </li>
+          <li>
+            <span class="contact-label">LinkedIn</span>
+            <a href="https://www.linkedin.com/in/akshat-singh-ba7a9127b/" target="_blank"
+              rel="noopener noreferrer">linkedin.com/in/akshat-singh-ba7a9127b</a>
+          </li>
+          <li>
+            <span class="contact-label">GitHub</span>
+            <a href="https://github.com/akshatsingh202007-ui" target="_blank"
+              rel="noopener noreferrer">github.com/akshatsingh202007-ui</a>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const data = PORTFOLIO_CONTENT;
+
+      function createLink(label, href, className) {
+        const a = document.createElement("a");
+        a.textContent = label;
+        a.href = href;
+        if (className) a.className = className;
+        if (!href.startsWith("mailto:")) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
+        return a;
+      }
+
+      // 1. Header
+      document.getElementById("header-name").textContent = data.header.name;
+      document.getElementById("header-bio").textContent = data.header.bio;
+      const headerNav = document.getElementById("header-links");
+      headerNav.replaceChildren(
+        ...data.header.links.map((item) => createLink(item.label, item.href))
+      );
+
+      // 2. Numbers
+      const statsGrid = document.getElementById("stats-grid");
+      statsGrid.replaceChildren(
+        ...data.stats.map((stat) => {
+          const item = document.createElement("div");
+          const value = document.createElement("span");
+          value.className = "stat-value";
+          value.textContent = stat.value;
+
+          const label = document.createElement("span");
+          label.className = "stat-label";
+          label.textContent = stat.label;
+
+          item.append(value, label);
+          return item;
+        })
+      );
+
+      // 3. Competitive programming + inline SVG sparkline
+      const cpCopy = document.getElementById("cp-copy");
+      cpCopy.replaceChildren(
+        document.createTextNode(data.competitiveProgramming.beforeLink),
+        createLink(
+          data.competitiveProgramming.linkLabel,
+          data.competitiveProgramming.profileUrl
+        ),
+        document.createTextNode(data.competitiveProgramming.afterLink)
+      );
+
+      function renderSparkline(points) {
+        const svg = document.getElementById("cp-sparkline");
+        const caption = document.getElementById("cp-sparkline-caption");
+        if (!points || points.length < 2) {
+          svg.style.display = "none";
+          caption.textContent = "";
+          return;
+        }
+
+        const width = 280;
+        const height = 44;
+        const padX = 4;
+        const padY = 6;
+        const min = Math.min(...points);
+        const max = Math.max(...points);
+        const span = max - min || 1;
+
+        const coords = points.map((val, idx) => {
+          const x = padX + (idx / (points.length - 1)) * (width - padX * 2);
+          const y = height - padY - ((val - min) / span) * (height - padY * 2);
+          return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)) };
+        });
+
+        const ns = "http://www.w3.org/2000/svg";
+        const polyline = document.createElementNS(ns, "polyline");
+        polyline.setAttribute("class", "sparkline-line");
+        polyline.setAttribute(
+          "points",
+          coords.map((pt) => pt.x + "," + pt.y).join(" ")
+        );
+
+        const last = coords[coords.length - 1];
+        const dot = document.createElementNS(ns, "circle");
+        dot.setAttribute("class", "sparkline-dot");
+        dot.setAttribute("cx", last.x);
+        dot.setAttribute("cy", last.y);
+        dot.setAttribute("r", "2.75");
+
+        svg.replaceChildren(polyline, dot);
+        svg.setAttribute(
+          "aria-label",
+          "Codeforces rating sparkline from " + points[0] + " to " + points[points.length - 1]
+        );
+        caption.textContent =
+          "Rating trend over 12 rated contests: " +
+          points[0] +
+          " \u2192 " +
+          points[points.length - 1];
+      }
+
+      renderSparkline(data.competitiveProgramming.ratingPoints);
+
+      // 4. Maths, 5. Currently learning, 6. Skills
+      document.getElementById("maths-copy").textContent = data.maths;
+      document.getElementById("learning-copy").textContent = data.currentlyLearning;
+      document.getElementById("skills-copy").textContent = data.skills;
+
+      // 7. Early projects
+      const projectsList = document.getElementById("projects-list");
+      projectsList.replaceChildren(
+        ...data.projects.map((proj) => {
+          const li = document.createElement("li");
+          const link = createLink(proj.name, proj.url, "project-name");
+          const sep = document.createTextNode(": ");
+          const desc = document.createElement("span");
+          desc.className = "project-desc";
+          desc.textContent = proj.description;
+          li.append(link, sep, desc);
+          return li;
+        })
+      );
+
+      // 8. Contact
+      const contactList = document.getElementById("contact-list");
+      contactList.replaceChildren(
+        ...data.contact.map((item) => {
+          const li = document.createElement("li");
+          const label = document.createElement("span");
+          label.className = "contact-label";
+          label.textContent = item.label;
+          li.append(label, document.createTextNode(" "), createLink(item.text, item.href));
+          return li;
+        })
+      );
+
+      // Gentle fade-in on scroll (respecting prefers-reduced-motion)
+      const reveals = document.querySelectorAll(".reveal");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (reducedMotion || !("IntersectionObserver" in window)) {
+        reveals.forEach((el) => el.classList.add("is-visible"));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
+        );
+        reveals.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script>
+</body>
+
+</html>
