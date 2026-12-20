@@ -2,7 +2,7 @@
 
 A minimal single-page portfolio for **Akshat Singh**, a first-year CSE (AI & ML) student at Newton School of Technology (SVYASA).
 
-🔗 **Live site:** [add your Vercel link here]
+🔗 **Live site:** https://portfolio-six-livid-20.vercel.app/
 
 ## What's on the page
 - Key numbers: 99.46 percentile in JEE Main 2026 Mathematics, 253 Codeforces problems solved, 69-day longest solving streak, rating 999
