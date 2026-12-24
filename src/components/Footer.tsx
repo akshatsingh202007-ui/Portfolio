@@ -98,6 +98,32 @@ export function Footer() {
                   <ArrowUpRight className="h-3.5 w-3.5 text-slate-600" />
                 </a>
               </li>
+              <li>
+                <a
+                  href={SITE.resumePath}
+                  download={SITE.resumeFilename}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Download Akshat Singh's resume (PDF)"
+                  className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 text-sky-400/90 transition-colors duration-[180ms] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 rounded-sm"
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-3.5 w-3.5 shrink-0"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <path d="m7 10 5 5 5-5" />
+                    <path d="M12 15V3" />
+                  </svg>
+                  Download Resume
+                </a>
+              </li>
             </ul>
           </div>
         </div>

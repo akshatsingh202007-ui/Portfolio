@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Download, Terminal } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Terminal } from 'lucide-react';
 import { CollatzExplorer } from '../components/CollatzExplorer';
 import { MathFieldCanvas } from '../components/MathFieldCanvas';
 import { ProfileFrame } from '../components/ProfileFrame';
@@ -126,16 +126,30 @@ export function HomePage() {
                   About Me
                 </Link>
 
-                {__HAS_RESUME__ && (
-                  <a
-                    href={SITE.resumePath}
-                    download
-                    className="inline-flex items-center gap-2 rounded-md border border-sky-400/35 bg-sky-500/10 px-4 py-2.5 text-sm font-medium text-sky-300 transition-colors hover:bg-sky-500/18 hover:text-white"
+                <a
+                  href={SITE.resumePath}
+                  download={SITE.resumeFilename}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Download Akshat Singh's resume (PDF)"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-sky-400/35 bg-sky-500/10 px-4 py-2.5 text-sm font-medium text-sky-300 transition-colors duration-[180ms] hover:border-sky-400/65 hover:bg-sky-500/18 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-4 w-4 shrink-0"
                   >
-                    <Download className="h-4 w-4" />
-                    Resume PDF
-                  </a>
-                )}
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <path d="m7 10 5 5 5-5" />
+                    <path d="M12 15V3" />
+                  </svg>
+                  Download Resume
+                </a>
               </motion.div>
 
               {/* Compact profile strip */}

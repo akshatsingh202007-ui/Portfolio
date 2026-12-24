@@ -54,7 +54,8 @@ export const SITE = {
   linkedin: 'https://www.linkedin.com/in/akshat-singh-ba7a9127b/',
   linkedinHandle: 'in/akshat-singh-ba7a9127b',
   profileImagePath: '/images/profile.jpg',
-  resumePath: '/resume.pdf',
+  resumePath: '/Akshat_Singh_Resume.pdf',
+  resumeFilename: 'Akshat_Singh_Resume.pdf',
 } as const;
 
 export const HERO_STATS = [

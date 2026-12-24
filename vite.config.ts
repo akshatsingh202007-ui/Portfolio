@@ -7,7 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 const profileImageExists = fs.existsSync(path.join(rootDir, 'public/images/profile.jpg'));
-const resumePdfExists = fs.existsSync(path.join(rootDir, 'public/resume.pdf'));
+const resumePdfExists = fs.existsSync(path.join(rootDir, 'public/Akshat_Singh_Resume.pdf'));
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
